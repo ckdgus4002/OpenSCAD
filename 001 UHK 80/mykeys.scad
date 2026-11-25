@@ -152,6 +152,24 @@ module choc2_trim(stems) {
 }
 
 // ---------------------------------------------------------------
+// [일부 스템만 바깥 기둥 줄이기]
+// ---------------------------------------------------------------
+//   $stem_slop 은 키 하나의 스템 전부에 먹으므로, 일부만 줄일 때는 다 만든 뒤 바깥을 깎는다.
+//   남기는 모양은 KeyV2 cherry_stem 과 같은 식이라 그 스템만 $stem_slop = slop 으로 만든 것과 같다.
+//   십자 구멍은 그대로 남는다 (SKILL.md 10)
+SLIM_TRIM_BOX = 9;   // 깎기용 상자 한 변(mm). 기둥(7.2 x 5.5 이하)보다 크고, 11.9 떨어진 옆 스템에는 안 닿게
+
+module slim_stem_trim(stems, slop) {
+  for (position = stems)
+    move(position)
+      down(0.02) linear_extrude(height = 50)
+        difference() {
+          square(SLIM_TRIM_BOX, center = true);
+          offset(r = 1) square(outer_cherry_stem(slop) - [2, 2], center = true);
+        }
+}
+
+// ---------------------------------------------------------------
 // 공통
 // ---------------------------------------------------------------
 // $stem_support_type 은 include <settings.scad> 가 덮어쓰므로 cap() 안에서 정한다
@@ -264,6 +282,9 @@ LEFT_SHIFT_STEMS      = [[-LEFT_SHIFT_STAB_PITCH, 0], [0, 0], [LEFT_SHIFT_STAB_P
 LEFT_SHIFT_INNER_SLOP = 0.30;   // 일반 높이와 같다. 이 키만 따로 움직이려고 둔다
 // 바깥 기둥. 0.35 로는 눌린 채 안 올라와 일반 높이보다 한 단계 더 줄였다 (SKILL.md 10)
 LEFT_SHIFT_STEM_SLOP  = 0.55;
+// 양옆 스태빌 기둥만 한 단계 더 줄인다. 0.55 에서 양옆 둘만 끼었고, 사포로 조금 갈자 잘 움직였다 (SKILL.md 10)
+LEFT_SHIFT_STAB_STEMS     = [[-LEFT_SHIFT_STAB_PITCH, 0], [LEFT_SHIFT_STAB_PITCH, 0]];
+LEFT_SHIFT_STAB_STEM_SLOP = 0.65;
 
 // ---------------------------------------------------------------
 // 엄지열 2U - 스템 3개 (가운데 스위치 + 양옆 스태빌라이저)
@@ -781,9 +802,10 @@ module key_body(profile, width) {
 // ---------------------------------------------------------------
 function KEYCAP(width = 1, top = [], side = [], stems = undef, shape = undef,
                 profile = undef, homing = false, choc2 = false,
-                taper = 0, inner_slop = undef, reverse_tilt = false, outer_slop = undef) =
+                taper = 0, inner_slop = undef, reverse_tilt = false, outer_slop = undef,
+                slim_stems = undef, slim_slop = undef) =
   [width, top, side, stems, shape, profile, homing, choc2, taper, inner_slop, reverse_tilt,
-   outer_slop];
+   outer_slop, slim_stems, slim_slop];
 
 function GAP(width = 1) = KEYCAP(width, undef);   // 스위치 없는 자리. 폭만 차지한다
 function cap_width(key) = key[0];
@@ -801,6 +823,8 @@ module cap(key, base_profile) {
   taper        = is_undef(key[8]) ? 0 : key[8];
   inner_slop   = key[9];
   outer_slop   = key[11];
+  slim_stems   = key[12];
+  slim_slop    = key[13];
 
   // 서포트/스템 여유는 호출 시점 스코프에서 정해야 확실히 먹는다
   // (settings.scad 가 top-level 값을 덮어쓴다)
@@ -829,6 +853,9 @@ module cap(key, base_profile) {
       if (!is_undef(shape)) profiled_base(profile) u(width) shape_cut(shape, profile);
       // 캡 안쪽 빈 공간 안에서만 깎는다. 2U 바깥 스템은 옆벽과 가까워 상자가 벽까지 먹는다
       if (choc2) intersection() { profiled_base(profile) u(width) inner_shape(); choc2_trim(stems); }
+      // 캡 안쪽 빈 공간 안에서만 깎는다. 상자가 캡 벽·천장을 먹지 않게
+      if (!is_undef(slim_stems))
+        intersection() { profiled_base(profile) u(width) inner_shape(); slim_stem_trim(slim_stems, slim_slop); }
       // 사다리꼴 옆면은 캡을 다 만든 뒤 바깥에서 잘라낸다
       if (taper != 0)       thumb_taper_cut(width, taper, profile);
     }
@@ -900,7 +927,9 @@ LEFT_ROW_4 = [2, [ KEYCAP(1.75, WORD("caps lock", "wl"), shape = "caps_lock_hole
 // 좌측 시프트: 2.25U 한 칸 = 스위치 1개 + 양옆 스태빌라이저 -> 스템 3개
 LEFT_ROW_5 = [3, [ KEYCAP(2.25, WORD("shift", "wl"), stems = LEFT_SHIFT_STEMS,
                           inner_slop = LEFT_SHIFT_INNER_SLOP,
-                          outer_slop = LEFT_SHIFT_STEM_SLOP),
+                          outer_slop = LEFT_SHIFT_STEM_SLOP,
+                          slim_stems = LEFT_SHIFT_STAB_STEMS,
+                          slim_slop  = LEFT_SHIFT_STAB_STEM_SLOP),
                    KEYCAP(1, ALPHA("Z", "ㅋ")),
                    KEYCAP(1, ALPHA("X", "ㅌ"), shape = "mouse_down"),
                    KEYCAP(1, ALPHA("C", "ㅊ")),
