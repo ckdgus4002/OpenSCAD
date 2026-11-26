@@ -1,9 +1,9 @@
 // UHK80 키캡 세트 - OpenSCAD / KeyV2 + BOSL2
 // 작업 규칙 / 값의 근거 / 건드리면 안 되는 값 / 실측해야 할 값은 전부
-// .claude/skills/uhk80-keycaps/SKILL.md 에 있다. 코드를 고치기 전에 먼저 읽을 것.
-// (아래 주석의 "SKILL.md N" 은 그 문서의 N 번 항목을 가리킨다)
+// AGENTS.md 에 있다. 코드를 고치기 전에 먼저 읽을 것.
+// (아래 주석의 "AGENTS.md N" 은 그 문서의 N 번 항목을 가리킨다)
 // 실행 전제: OpenSCAD 개발 스냅샷(2021.01 불가) / 같은 폴더에 KeyV2 폴더 /
-//            BOSL2 설치 / 같은 폴더에 NotoSansCJKkr-Black.otf   (SKILL.md 1)
+//            BOSL2 설치 / 같은 폴더에 NotoSansCJKkr-Black.otf   (AGENTS.md 1)
 
 include <./KeyV2/includes.scad>
 include <BOSL2/std.scad>     // 반드시 KeyV2 뒤에 include 할 것.
@@ -12,7 +12,7 @@ use <./NotoSansCJKkr-Black.otf>   // 동봉 폰트. 같은 폴더에 파일이 �
 // ---------------------------------------------------------------
 // 렌더 선택
 // ---------------------------------------------------------------
-//   형식은 KEY 목록 하나뿐이다. 규칙은 SKILL.md 5
+//   형식은 KEY 목록 하나뿐이다. 규칙은 AGENTS.md 5
 //   세 축(반/행/열) 모두 문자열로 쓴다. 행·열은 "0" 부터 세고, "-1" 은 '그 축 전부' 다
 
 function KEY(hand, row, col) = [hand, row, col];
@@ -60,7 +60,7 @@ STEM_SUPPORT = "disable";
 // [호밍 돌기 - 에프/제이 앞쪽 가로 바]
 // ---------------------------------------------------------------
 //   KeyV2 의 keybump() 는 쓰지 않고 아래 homing_bar() 로 직접 그린다.
-//   그 이유와 HOMING_EDGE_INSET 의 근거는 SKILL.md 15
+//   그 이유와 HOMING_EDGE_INSET 의 근거는 AGENTS.md 15
 HOMING_LENGTH     = 6.0;   // 좌우 방향(mm)
 HOMING_WIDTH      = 1.0;   // 앞뒤 방향(mm)
 HOMING_HEIGHT     = 0.4;   // 상판에서 실제로 솟는 높이(mm)
@@ -83,7 +83,7 @@ module homing_bar() {
 // 바 윗면을 상판 곡면과 평행하게 자른다.
 // 원기둥 딥을 HOMING_HEIGHT 만큼 들어올린 것을 빼면 된다
 // (top_of_key() 좌표계에서 상판 곡면은 z = 딥곡면 + $dish_depth 이다)
-// 라운딩을 켜면 상판 곡면은 반지름이 r 줄고 r/2 올라온다 (SKILL.md 15)
+// 라운딩을 켜면 상판 곡면은 반지름이 r 줄고 r/2 올라온다 (AGENTS.md 15)
 module homing_top_cut() {
   r = $rounded_key ? $minkowski_radius : 0;
   if ($dish_type == "cylindrical") {
@@ -103,7 +103,7 @@ module homing_top_cut() {
 // ---------------------------------------------------------------
 // [스템 여유 - 프로파일별로 따로 잡는다]
 // ---------------------------------------------------------------
-//   저/일반은 스위치가 달라(SKILL.md 2) 값을 나눴다. 하나로 묶으면 한쪽이 망가진다. 슬롭 표와 근거는 SKILL.md 7
+//   저/일반은 스위치가 달라(AGENTS.md 2) 값을 나눴다. 하나로 묶으면 한쪽이 망가진다. 슬롭 표와 근거는 AGENTS.md 7
 
 // 윗줄 저프로파일(오테뮤)은 바깥 기둥만 줄인다. 0.45 에서도 눌린 채 안 올라왔다
 LOW_PROFILE_STEM_SLOP       = 0.55;
@@ -117,7 +117,7 @@ STANDARD_STEM_INNER_SLOP    = 0.30;
 // [Choc v2 원통 기둥 - 엄지열 전용]
 // ---------------------------------------------------------------
 //   십자 구멍은 MX 와 규격이 같아 건드리지 않고, 바깥 사각 기둥만 원통으로 깎는다.
-//   지름 / 45도 형상 / 음수 slop 의 근거는 SKILL.md 8
+//   지름 / 45도 형상 / 음수 slop 의 근거는 AGENTS.md 8
 CHOC2_BOSS_DIAMETER = 5.45;   // 방진벽 안지름 5.8 기준
 CHOC2_BAND_HEIGHT   = 2.2;    // 여기까지가 직선 원통 구간(mm)
 CHOC2_BOSS_HEIGHT   = 3.2;    // 다듬는 전체 높이. 저프로파일의 $stem_throw 와 같게 둔다
@@ -139,7 +139,7 @@ module choc2_boss(epsilon = 0) {
 }
 
 // 사각 기둥에서 위 형상의 바깥을 잘라낸다. 십자 구멍은 이미 뚫려 있으니 그대로 남는다.
-// 상자가 옆 기둥까지 먹으면 안 된다 -> 스템 간격 하한은 SKILL.md 11
+// 상자가 옆 기둥까지 먹으면 안 된다 -> 스템 간격 하한은 AGENTS.md 11
 module choc2_trim(stems) {
   for (position = stems)
     move(position)
@@ -156,7 +156,7 @@ module choc2_trim(stems) {
 // ---------------------------------------------------------------
 //   $stem_slop 은 키 하나의 스템 전부에 먹으므로, 일부만 줄일 때는 다 만든 뒤 바깥을 깎는다.
 //   남기는 모양은 KeyV2 cherry_stem 과 같은 식이라 그 스템만 $stem_slop = slop 으로 만든 것과 같다.
-//   십자 구멍은 그대로 남는다 (SKILL.md 10)
+//   십자 구멍은 그대로 남는다 (AGENTS.md 10)
 SLIM_TRIM_BOX = 9;   // 깎기용 상자 한 변(mm). 기둥(7.2 x 5.5 이하)보다 크고, 11.9 떨어진 옆 스템에는 안 닿게
 
 module slim_stem_trim(stems, slop) {
@@ -176,10 +176,10 @@ module slim_stem_trim(stems, slop) {
 $stabilizer_type = "disable";   // 2U 이상 자동 스태빌 스템 차단.
                                 //   엄지 2U / 시프트 스태빌은 아래 상수로 직접 준다
 
-// 영문·한글 각인을 전부 이 글꼴 하나로 쓴다 (위 use<> 로 동봉). 굵기 근거는 SKILL.md 13
+// 영문·한글 각인을 전부 이 글꼴 하나로 쓴다 (위 use<> 로 동봉). 굵기 근거는 AGENTS.md 13
 FONT = "Noto Sans CJK KR:style=Black";
 EM_PER_SIZE = 100 / 72;   // text() 의 size 1 에 해당하는 em. 글자 폭 계산에 쓴다
-// 글자 윤곽을 사방으로 키우는 양(mm). 획이 이 값의 2배만큼 굵어진다. Black 보다 굵은 글꼴이 없어 여기서 굵힌다 (SKILL.md 13)
+// 글자 윤곽을 사방으로 키우는 양(mm). 획이 이 값의 2배만큼 굵어진다. Black 보다 굵은 글꼴이 없어 여기서 굵힌다 (AGENTS.md 13)
 LEGEND_BOLD = 0.05;
 
 // 각인 글자 크기(mm). 글자가 길어도 크기를 줄이지 않는다 - 대신 약어를 쓴다
@@ -193,7 +193,7 @@ SIZE_SIDE             = 3.0;   // 측면(Fn2)
 
 // 각인 위치. 1칸 = 상판 폭(세로는 높이)의 1/3.5
 POS_CENTER         = [ 0.00,  0.00];
-POS_TOP_LEFT       = [-0.73, -0.85];   // 쌍자음. 낱자가 커져 여백 안에 들어오게 당긴 값 (SKILL.md 13)
+POS_TOP_LEFT       = [-0.73, -0.85];   // 쌍자음. 낱자가 커져 여백 안에 들어오게 당긴 값 (AGENTS.md 13)
 POS_TOP_RIGHT      = [ 0.73, -0.85];   // 한글. 위와 같은 이유
 POS_BOTTOM_LEFT    = [-0.90,  0.85];   // 알파벳
 POS_TOP            = [ 0.00, -0.85];   // 시프트 심볼
@@ -206,7 +206,7 @@ MARGIN     = 1.3;     // 상판 가장자리 여백 (mm)
 TOP_HEIGHT = 14.05;   // oem 상판 세로 (mm)
 
 // 영문 소문자 a~z 의 [글자 폭, 왼쪽 여백, 오른쪽 여백] (em). 글꼴 파일에서 읽은 값이다.
-// 플러시 단어는 소문자와 띄어쓰기만 쓴다. 글꼴을 바꾸면 이 표와 LATIN_SPACE 를 다시 뽑아야 한다 (SKILL.md 13)
+// 플러시 단어는 소문자와 띄어쓰기만 쓴다. 글꼴을 바꾸면 이 표와 LATIN_SPACE 를 다시 뽑아야 한다 (AGENTS.md 13)
 LATIN_METRICS = [
   [0.606, 0.047, 0.065], [0.658, 0.072, 0.043], [0.537, 0.040, 0.026],   // a b c
   [0.658, 0.043, 0.071], [0.596, 0.040, 0.042], [0.398, 0.026, -0.035],  // d e f
@@ -241,7 +241,7 @@ function resolve_position(align, width, text, size) =
 // 각인 한 벌 = [글자, 위치("wl"|"wr"|[x,y]), 크기]
 function WORD(text, align = POS_CENTER, size = SIZE_WORD) = [[text, align, size]];
 function ICON(text, align = POS_CENTER, size = SIZE_ICON) = [[text, align, size]];
-// 작게 그려지는 기호는 키운다. 잉크의 긴 변이 2.4mm 가 되는 배율(최대 1.5)이고, 1.1 미만은 뺀다 (SKILL.md 13)
+// 작게 그려지는 기호는 키운다. 잉크의 긴 변이 2.4mm 가 되는 배율(최대 1.5)이고, 1.1 미만은 뺀다 (AGENTS.md 13)
 SYMBOL_SCALE = [["'", 1.45], ["\"", 1.25], [",", 1.3], [".", 1.5], ["-", 1.5],
                 ["^", 1.15], ["*", 1.3], ["=", 1.1], ["<", 1.1], [">", 1.1]];
 
@@ -261,28 +261,28 @@ function SIDE(text) = [[text, POS_CENTER, symbol_size(text, SIZE_SIDE)]];
 // 우측 시프트 - 스위치 2개를 캡 하나로 덮는다 (듀얼 스템)
 // ---------------------------------------------------------------
 //   순정에서 이 자리는 키 2개([1.25U 시프트] + [1U])다. 2.25U 캡 하나로 두 칸을 덮고
-//   스위치 2개에 각각 스템을 꽂는다. 간격은 배열 고정값 - 줄이지 말 것 (SKILL.md 9)
+//   스위치 2개에 각각 스템을 꽂는다. 간격은 배열 고정값 - 줄이지 말 것 (AGENTS.md 9)
 RIGHT_SHIFT_PITCH = 21.43125;   // 두 스위치 중심 간격 = 1.125U. 배열 고정값
 RIGHT_SHIFT_LEFT  = -9.525;     // 캡 중심 -> 좌측(1.25U 시프트) 스위치 = -0.5U
 RIGHT_SHIFT_STEMS = [[RIGHT_SHIFT_LEFT, 0],
                      [RIGHT_SHIFT_LEFT + RIGHT_SHIFT_PITCH, 0]];
 
-// -- 물림은 스템 간격 말고 여기서 푼다 (SKILL.md 9)
+// -- 물림은 스템 간격 말고 여기서 푼다 (AGENTS.md 9)
 RIGHT_SHIFT_INNER_SLOP = 0.30;   // 일반 높이와 같다. 이 키만 따로 움직이려고 둔다
 
 // ---------------------------------------------------------------
 // 좌측 시프트 - 스템 3개 (가운데 스위치 + 양옆 스태빌라이저)
 // ---------------------------------------------------------------
 //   2.25U 한 칸 = 가운데 스위치 1개 + 양옆 스태빌. 11.9 = 체리 규격 23.8 의 절반.
-//   헐겁다고 줄이지 말 것 (SKILL.md 10)
+//   헐겁다고 줄이지 말 것 (AGENTS.md 10)
 LEFT_SHIFT_STAB_PITCH = 11.9;   // 캡 중심 -> 스태빌 스템 중심 (mm)
 LEFT_SHIFT_STEMS      = [[-LEFT_SHIFT_STAB_PITCH, 0], [0, 0], [LEFT_SHIFT_STAB_PITCH, 0]];
 
-// -- 물림은 스템 간격 말고 여기서 푼다 (SKILL.md 10)
+// -- 물림은 스템 간격 말고 여기서 푼다 (AGENTS.md 10)
 LEFT_SHIFT_INNER_SLOP = 0.30;   // 일반 높이와 같다. 이 키만 따로 움직이려고 둔다
-// 바깥 기둥. 0.35 로는 눌린 채 안 올라와 일반 높이보다 한 단계 더 줄였다 (SKILL.md 10)
+// 바깥 기둥. 0.35 로는 눌린 채 안 올라와 일반 높이보다 한 단계 더 줄였다 (AGENTS.md 10)
 LEFT_SHIFT_STEM_SLOP  = 0.55;
-// 양옆 스태빌 기둥만 한 단계 더 줄인다. 0.55 에서 양옆 둘만 끼었고, 사포로 조금 갈자 잘 움직였다 (SKILL.md 10)
+// 양옆 스태빌 기둥만 한 단계 더 줄인다. 0.55 에서 양옆 둘만 끼었고, 사포로 조금 갈자 잘 움직였다 (AGENTS.md 10)
 LEFT_SHIFT_STAB_STEMS     = [[-LEFT_SHIFT_STAB_PITCH, 0], [LEFT_SHIFT_STAB_PITCH, 0]];
 LEFT_SHIFT_STAB_STEM_SLOP = 0.65;
 
@@ -290,7 +290,7 @@ LEFT_SHIFT_STAB_STEM_SLOP = 0.65;
 // 엄지열 2U - 스템 3개 (가운데 스위치 + 양옆 스태빌라이저)
 // ---------------------------------------------------------------
 //   스템 자리가 3개다. 가운데 = Choc v2 스위치, 양옆 = 스태빌라이저 하우징.
-//   간격은 여기만 고치면 된다. 근거 / 하한 / 실측법은 SKILL.md 11
+//   간격은 여기만 고치면 된다. 근거 / 하한 / 실측법은 AGENTS.md 11
 THUMB_STAB_PITCH = 11.9;   // 캡 중심 -> 스태빌 스템 중심 (mm)
 
 // ---------------------------------------------------------------
@@ -298,11 +298,11 @@ THUMB_STAB_PITCH = 11.9;   // 캡 중심 -> 스태빌 스템 중심 (mm)
 // ---------------------------------------------------------------
 //   순정은 캡 중심과 스위치 중심이 어긋나 있어 스템 3개를 통째로 옮긴다.
 //   양수 = 사다리꼴 쪽으로, 음수 = 곧은 변 쪽으로 민다.
-//   순정 캡 밑면 실측(곧은 변 벽 두께 / 안쪽 벽 -> 가까운 스템 / 스템 지름)에서 계산한 값이다. 계산은 SKILL.md 11
+//   순정 캡 밑면 실측(곧은 변 벽 두께 / 안쪽 벽 -> 가까운 스템 / 스템 지름)에서 계산한 값이다. 계산은 AGENTS.md 11
 THUMB_2U_STEM_SHIFT = -1.95;
 
 // [엄지 2U 팜레스트 맞춤] 순정 자리에서 캡 몸통을 바깥(사다리꼴 쪽)으로 옮기고 사다리꼴 쪽을 더 늘린다.
-//   옆 1U 와의 간격은 넓히고 팜레스트와의 여유는 줄인다. 근거와 한계는 SKILL.md 11
+//   옆 1U 와의 간격은 넓히고 팜레스트와의 여유는 줄인다. 근거와 한계는 AGENTS.md 11
 THUMB_2U_CAP_SHIFT    = 0.5;    // 캡 몸통을 바깥으로 옮기는 양(mm). 곧은 변 쪽 스태빌 십자가 벽에 걸리기 전까지
 THUMB_2U_OUTER_EXTEND = 0.7;    // 사다리꼴 쪽 옆면을 바깥으로 늘리는 양(mm)
 THUMB_2U_WALL         = 0.85;   // 옆벽 두께(mm). 순정 실측. KeyV2 기본 1.5 로는 위만큼 옮기지 못한다
@@ -326,7 +326,7 @@ if (THUMB_STAB_PITCH < (CHOC2_TRIM_BOX + CHOC2_BOSS_DIAMETER) / 2)
 // ---------------------------------------------------------------
 //   순정 엄지 2U 는 4각형 사다리꼴이다. 바깥 옆면 하나가 앞뒤 전체에 걸쳐 눕는다.
 //   직사각형이나 모서리만 자른 모양으로는 케이스에 안 들어간다.
-//   순정 엄지 2U 밑면 실측. 좌우 대칭이라 양손에 같은 값을 쓴다. 조정법은 SKILL.md 12
+//   순정 엄지 2U 밑면 실측. 좌우 대칭이라 양손에 같은 값을 쓴다. 조정법은 AGENTS.md 12
 THUMB_2U_BACK_LENGTH  = 36.8;   // 윗변(뒤, 가장 긴 변)
 THUMB_2U_FRONT_LENGTH = 30.0;   // 아랫변(앞)
 THUMB_TAPER_FRONT = THUMB_2U_BACK_LENGTH - THUMB_2U_FRONT_LENGTH;   // 앞쪽 끝에서 안으로 들어오는 양 (mm)
@@ -370,10 +370,10 @@ module thumb_taper_cut(width, side, profile) {
 // 도형 각인 (폰트 대신 직접 그린 아이콘)
 // ===============================================================
 //   [중요] 선폭/간격은 전부 0.4mm 이상.
-//   BOSL2 도형 표기와 나머지 규칙은 SKILL.md 14
+//   BOSL2 도형 표기와 나머지 규칙은 AGENTS.md 14
 
 // -- f24 지구본 -------------------------------------------------
-//   선폭 0.7 에서 칸 사이 살을 0.4 이상 남기려고 가운데 자오선은 뺀다 (SKILL.md 14)
+//   선폭 0.7 에서 칸 사이 살을 0.4 이상 남기려고 가운데 자오선은 뺀다 (AGENTS.md 14)
 GLOBE_RADIUS         = 2.4;
 GLOBE_THICKNESS      = 0.7;            // 테·적도·자오선 띠 공통 선폭
 GLOBE_MERIDIAN_INNER = [0.30, 1.70];   // 곡선 자오선 띠의 안쪽 타원 반지름 [가로, 세로]
@@ -489,7 +489,7 @@ module function_key2d(name) {
 FUNCTION_KEY_POSITION = [0, TOP_HEIGHT / 3.5 * 0.75];
 
 // -- 마우스 키 (Fn2 레이어 왼손, 앞면) ---------------------------
-//   전부 같은 마우스 + 기호 두 개. 기호는 이동 = 화살표, 클릭 = 포인터 + 클릭선 (SKILL.md 14)
+//   전부 같은 마우스 + 기호 두 개. 기호는 이동 = 화살표, 클릭 = 포인터 + 클릭선 (AGENTS.md 14)
 MOUSE_WIDTH     = 3.0;
 MOUSE_HEIGHT    = 4.2;
 MOUSE_THICKNESS = 0.5;   // 윤곽·칸막이·클릭선 선폭. 버튼 살 0.75mm
@@ -563,7 +563,7 @@ module mouse_key2d(name) {
 }
 
 // -- 수정키·스페이스·메뉴 아이콘 -----------------------------
-//   글꼴에 ⌃⌥ 와 컨텍스트 메뉴 기호가 없고 ⌘ ␣ 는 선이 0.2mm 대로 가늘어 직접 그린다 (SKILL.md 14).
+//   글꼴에 ⌃⌥ 와 컨텍스트 메뉴 기호가 없고 ⌘ ␣ 는 선이 0.2mm 대로 가늘어 직접 그린다 (AGENTS.md 14).
 //   KEYCAP 에는 ICON_SHAPE(이름, 위치) 로 준다. 위치는 각인과 같은 좌표다
 KEY_ICON_THICKNESS = 0.7;   // 옆 소문자 단어(ctrl / opt / cmd, 굵힌 뒤 획 0.68)와 같은 굵기
 
@@ -647,7 +647,7 @@ module key_icon2d(kind) {
 
 // -- '-' 키 (_ / -) --------------------------------------------
 //   애플 키보드처럼 위 _ 는 길게, 아래 - 는 짧게, 두 획을 같은 굵기로 그린다.
-//   글꼴 두 글자로는 길이와 굵기를 따로 맞출 수 없어 직접 그린다. 비율 근거는 SKILL.md 14
+//   글꼴 두 글자로는 길이와 굵기를 따로 맞출 수 없어 직접 그린다. 비율 근거는 AGENTS.md 14
 MINUS_KEY_TOP_LENGTH    = 3.4;    // 옆 키 '=' 각인 폭의 1.36 배
 MINUS_KEY_BOTTOM_LENGTH = 1.8;    // '=' 각인 폭의 0.72 배
 MINUS_KEY_THICKNESS     = 0.78;   // 숫자 각인 획(굵힌 뒤)과 같다
@@ -664,7 +664,7 @@ function legend_point(align) =
 
 // -- 굵히기 ----------------------------------------------------
 //   선폭 0.45 / 0.5 로 설계한 아이콘을 키워서(scale) 살을 넓힌 뒤 윤곽을 불려(offset) 선폭 0.7 로 맞춘다.
-//   [배율 s, 불림 d] 에서 선폭 w 는 w·s + 2d, 살 g 는 g·s - 2d 가 된다. 살 0.4 가 그대로 남는 값이다 (SKILL.md 14)
+//   [배율 s, 불림 d] 에서 선폭 w 는 w·s + 2d, 살 g 는 g·s - 2d 가 된다. 살 0.4 가 그대로 남는 값이다 (AGENTS.md 14)
 FKEY_ICON_GROW = [1.30, 0.060];   // F키 아이콘 12종: 선폭 0.45 → 0.71
 LINE_ICON_GROW = [1.23, 0.045];   // 마우스 키: 선폭 0.5 → 0.71
 
@@ -694,7 +694,7 @@ module front_shape_at(profile) {
           children();
 }
 
-// 캡스락 표시등 구멍. 상판을 위아래로 뚫어 백라이트가 점으로 보이게 한다 (SKILL.md 13)
+// 캡스락 표시등 구멍. 상판을 위아래로 뚫어 백라이트가 점으로 보이게 한다 (AGENTS.md 13)
 CAPS_LOCK_HOLE_DIAMETER = 1.2;
 CAPS_LOCK_HOLE_INSET    = 2.7;   // 상판 왼쪽 끝 -> 구멍 중심(mm). 캡 안쪽 빈 공간 위라야 옆벽을 안 뚫는다
 
@@ -739,37 +739,37 @@ module low_profile_settings() {
 //   행마다 틸트가 달라 보정치가 일정하지 않고, 아래 OEM_ROW_TILT 나 OEM_MINKOWSKI 를 고치면 보정치도 바뀐다.
 //   지금 값 기준 렌더 실측 (앞모서리 − $total_depth):
 //     row 0 -0.234 / row 1 +0.197 / row 2 +0.519 / row 3 +1.111 / row 4 +2.022
-//   넣을 값 = 순정 앞모서리 실측 − 그 행의 보정치 (SKILL.md 16)
+//   넣을 값 = 순정 앞모서리 실측 − 그 행의 보정치 (AGENTS.md 16)
 //   oem_row 는 위에서 아래로 0~4. 그 번호를 그대로 인덱스로 쓴다.
 //   저프로파일 표식은 -1 이라 0 이 비지 않는다.
-//   행 번호 근거는 SKILL.md 16
+//   행 번호 근거는 AGENTS.md 16
 OEM_ROW_DEPTH = [11.08, 9.20, 8.48, 8.79, 9.80];
 //               ^0     ^1    ^2    ^3    ^4
 //             숫자열/F행 QWERTY 홈행 ZXCV 아랫줄
 
 // 행별 기울기(도). 앞이 들리는 쪽이 +.
 //   oem_row() 가 주는 KeyV2 값(-3 / +1 / +6 / +9 / +10)을 standard_profile_settings() 에서 덮어쓴다.
-//   순정 캡의 앞모서리-뒤모서리 차이를 재서 역산한 값이다 (실측값은 SKILL.md 19).
+//   순정 캡의 앞모서리-뒤모서리 차이를 재서 역산한 값이다 (실측값은 AGENTS.md 19).
 //   1도당 앞뒤 차이 약 0.205mm. 이 값과 OEM_ROW_DEPTH 는 같이 움직인다 -
 //   기울기를 바꾸면 앞모서리 높이도 따라 바뀌므로 depth 를 다시 맞춰야 한다
 OEM_ROW_TILT = [-2.72, 1.55, 4.61, 10.09, 18.42];
 
 // 엄지로 누르는 아랫줄 키 3개(reverse_tilt)의 깊이·기울기. 뒤가 높아 기울기가 음수다.
 //   뒤모서리 9.40 (5행(ZXCV) 앞모서리보다 0.5mm 아래), 앞모서리 8.47 (원래 판(대체 캡 행)을 180도 돌렸을 때보다 0.5mm 위).
-//   두 값은 한 쌍이라 하나만 바꾸면 두 모서리가 같이 움직인다. 다른 목표의 값은 SKILL.md 16
+//   두 값은 한 쌍이라 하나만 바꾸면 두 모서리가 같이 움직인다. 다른 목표의 값은 AGENTS.md 16
 BOTTOM_ROW_THUMB_DEPTH = 8.87;
 BOTTOM_ROW_THUMB_TILT  = -4.43;
 
 // 상판 모서리 라운딩 반지름(mm). 저프로파일(LOW_PROFILE_MINKOWSKI)과 같은 KeyV2 minkowski 라운딩이다.
 //   라운딩은 상판을 올리고 모서리를 깎아 앞/뒤 모서리 높이를 바꾼다. 위 OEM_ROW_DEPTH / OEM_ROW_TILT /
-//   BOTTOM_ROW_THUMB_* 는 이 값에서 순정 실측에 맞춘 값이라, 이 값을 바꾸면 다시 맞춰야 한다 (SKILL.md 16)
+//   BOTTOM_ROW_THUMB_* 는 이 값에서 순정 실측에 맞춘 값이라, 이 값을 바꾸면 다시 맞춰야 한다 (AGENTS.md 16)
 OEM_MINKOWSKI = 0.2;
 
 // ---------------------------------------------------------------
 // [OEM 캡 높이 - $stem_inset]
 // ---------------------------------------------------------------
 //   완성 높이 = $total_depth - $stem_inset.
-//   높이 손잡이는 OEM_ROW_DEPTH 와 BOTTOM_ROW_THUMB_DEPTH 뿐이다 (SKILL.md 16)
+//   높이 손잡이는 OEM_ROW_DEPTH 와 BOTTOM_ROW_THUMB_DEPTH 뿐이다 (AGENTS.md 16)
 OEM_STEM_INSET = 0;   // KeyV2 원본은 1.2. 0 = 캡이 그만큼 올라오고 치마가 길어진다
 
 module standard_profile_settings(row) {
@@ -778,7 +778,7 @@ module standard_profile_settings(row) {
   $stem_inset         = OEM_STEM_INSET;
   $rounded_key        = OEM_MINKOWSKI > 0;
   $minkowski_radius   = OEM_MINKOWSKI;
-  // reverse_tilt 키 = 엄지로 누르는 아랫줄 키 3개 (SKILL.md 16)
+  // reverse_tilt 키 = 엄지로 누르는 아랫줄 키 3개 (AGENTS.md 16)
   $total_depth        = $reverse_tilt ? BOTTOM_ROW_THUMB_DEPTH : OEM_ROW_DEPTH[row];
   $top_tilt           = $reverse_tilt ? BOTTOM_ROW_THUMB_TILT  : OEM_ROW_TILT[row];
   children();
@@ -791,14 +791,14 @@ module profiled_base(profile) {
 }
 
 module key_body(profile, width) {
-  // $stem_inset 은 스템뿐 아니라 캡 바닥면도 같이 올린다 (key.scad 의 envelope, SKILL.md 16).
-  // 물림은 $stem_inner_slop 으로 잡는다 (SKILL.md 7)
+  // $stem_inset 은 스템뿐 아니라 캡 바닥면도 같이 올린다 (key.scad 의 envelope, AGENTS.md 16).
+  // 물림은 $stem_inner_slop 으로 잡는다 (AGENTS.md 7)
   profiled_base(profile) u(width) cherry() key();
 }
 
 // ---------------------------------------------------------------
 // 키 하나 = KEYCAP(...). 이름 있는 인자라 안 쓰는 인자는 생략한다.
-//   인자별 설명은 SKILL.md 17
+//   인자별 설명은 AGENTS.md 17
 // ---------------------------------------------------------------
 function KEYCAP(width = 1, top = [], side = [], stems = undef, shape = undef,
                 profile = undef, homing = false, choc2 = false,
@@ -829,7 +829,7 @@ module cap(key, base_profile) {
   // 서포트/스템 여유는 호출 시점 스코프에서 정해야 확실히 먹는다
   // (settings.scad 가 top-level 값을 덮어쓴다)
   $stem_support_type = STEM_SUPPORT;
-  $legend_bold       = LEGEND_BOLD;   // KeyV2 keytext() 가 읽는다 (SKILL.md 1)
+  $legend_bold       = LEGEND_BOLD;   // KeyV2 keytext() 가 읽는다 (AGENTS.md 1)
   $reverse_tilt      = key[10] == true;   // standard_profile_settings() 가 읽는다
   // Choc v2 는 기둥을 원통으로 깎으므로, 깎기 전 사각 기둥이 원통보다 커야 한다.
   // 최종 바깥 치수는 CHOC2_BOSS_DIAMETER 가 정하니 이 값은 헐거움에 영향을 주지 않는다
@@ -844,7 +844,7 @@ module cap(key, base_profile) {
   $front_legends = [for (legend = side_legends)
     [legend[0], resolve_position(legend[1], width, legend[0], legend[2]), legend[2], FONT]];
   $stem_positions = stems;
-  // 엄지 2U 만 옆벽을 순정 두께로 얇게 한다 (SKILL.md 11). 3 = KeyV2 기본(한쪽 1.5)
+  // 엄지 2U 만 옆벽을 순정 두께로 얇게 한다 (AGENTS.md 11). 3 = KeyV2 기본(한쪽 1.5)
   $wall_thickness = (taper != 0) ? 2 * THUMB_2U_WALL : 3;
 
   union() {
@@ -866,12 +866,12 @@ module cap(key, base_profile) {
 
 // ---------------------------------------------------------------
 // 키 배열. 행 = [기본프로파일(-1=저프로파일, 0~4=oem행), [키...]]
-//   측면 각인 = Fn2 레이어. 오른손 넘패드 / 왼손 마우스 (SKILL.md 13)
+//   측면 각인 = Fn2 레이어. 오른손 넘패드 / 왼손 마우스 (AGENTS.md 13)
 // ---------------------------------------------------------------
 
-// 윗줄 F행. 저프로파일은 FUNCTION_ROW_LOW 키뿐이고 나머지는 일반 높이다 (SKILL.md 2)
+// 윗줄 F행. 저프로파일은 FUNCTION_ROW_LOW 키뿐이고 나머지는 일반 높이다 (AGENTS.md 2)
 FUNCTION_ROW_LOW = ["f1", "f3", "f11", "eject", "f13"];
-FUNCTION_ROW_LOW_INNER_SLOP = 0.35;   // 이 줄만 십자 슬롯을 넓힌다. 0.20 은 꽉 물렸다 (SKILL.md 7)
+FUNCTION_ROW_LOW_INNER_SLOP = 0.35;   // 이 줄만 십자 슬롯을 넓힌다. 0.20 은 꽉 물렸다 (AGENTS.md 7)
 
 function is_low_key(name) = len([for (n = FUNCTION_ROW_LOW) if (n == name) 1]) > 0;
 
@@ -937,11 +937,11 @@ LEFT_ROW_5 = [3, [ KEYCAP(2.25, WORD("shift", "wl"), stems = LEFT_SHIFT_STEMS,
                    KEYCAP(1, ALPHA("B", "ㅠ")) ]];
 
 // 엄지로 누르는 아랫줄 키 3개(오른손 스페이스 둘, 왼손 cmd). 뒤가 높은 판을 배열에 쓰고,
-// 원래 기울기 판은 대체 캡 행(LEFT_ROW_ALT / RIGHT_ROW_ALT)에 둔다 (SKILL.md 16)
+// 원래 기울기 판은 대체 캡 행(LEFT_ROW_ALT / RIGHT_ROW_ALT)에 둔다 (AGENTS.md 16)
 function THUMB_SPACE(reverse_tilt) =
   KEYCAP(1.5, shape = ICON_SHAPE("space"), reverse_tilt = reverse_tilt);
 function THUMB_CMD(reverse_tilt) =
-  KEYCAP(1.5, WORD("cmd", "wl"),   // command 는 이 칸에 안 들어간다 (SKILL.md 13)
+  KEYCAP(1.5, WORD("cmd", "wl"),   // command 는 이 칸에 안 들어간다 (AGENTS.md 13)
          shape = ICON_SHAPE("command", POS_ICON_TOP_RIGHT), reverse_tilt = reverse_tilt);
 
 LEFT_ROW_6 = [4, [ KEYCAP(1.25, ICON("fn", POS_ICON_TOP_RIGHT), shape = "globe"),
@@ -992,7 +992,7 @@ RIGHT_ROW_4 = [2, [ KEYCAP(1, ALPHA("H", "ㅗ")),
                     KEYCAP(1.75, WORD("return", "wr")),
                     GAP(1), GAP(1) ]];
 
-ARROW_INNER_SLOP = 0.20;   // 화살표 4개만 십자 슬롯을 조인다. 0.30 은 ▶ 가 가끔 빠졌다 (SKILL.md 7)
+ARROW_INNER_SLOP = 0.20;   // 화살표 4개만 십자 슬롯을 조인다. 0.30 은 ▶ 가 가끔 빠졌다 (AGENTS.md 7)
 
 RIGHT_ROW_5 = [3, [ KEYCAP(1, ALPHA("N", "ㅜ")),
                     KEYCAP(1, ALPHA("M", "ㅡ"), SIDE("0")),
@@ -1029,7 +1029,7 @@ RIGHT_ROW_7 = [4, [ KEYCAP(1, shape = ICON_SHAPE("space"), profile = -1, choc2 =
                            taper = 1) ]];
 
 // 대체 캡 행 - 엄지로 누르는 키 3개의 원래 기울기 판(아랫줄 그대로 앞이 높다).
-//   열 번호를 6행과 맞추려고 대체가 없는 자리는 GAP 으로 채운다. 행 번호를 직접 적어야 뽑힌다 (SKILL.md 5)
+//   열 번호를 6행과 맞추려고 대체가 없는 자리는 GAP 으로 채운다. 행 번호를 직접 적어야 뽑힌다 (AGENTS.md 5)
 LEFT_ROW_ALT  = [4, [ GAP(1.25), GAP(1.25), GAP(1.25), GAP(1.5), THUMB_CMD(false) ]];
 RIGHT_ROW_ALT = [4, [ THUMB_SPACE(false), THUMB_SPACE(false) ]];
 

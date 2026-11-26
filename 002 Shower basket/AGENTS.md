@@ -1,8 +1,3 @@
----
-name: "shower-basket"
-description: "샤워 바구니 OpenSCAD 모델(shower_basket.scad, BOSL2 벌집 패턴)을 수정하거나 모델링할 때 쓰는 파라미터 의미, 설계 의도, 주의사항 모음."
----
-
 # 샤워 바구니 (Parametric Honeycomb Shower Basket)
 
 - 파일: `/Users/lch/OpenSCAD/002 Shower basket/shower_basket.scad` (맥 로컬, 단일 파일)
@@ -10,7 +5,7 @@ description: "샤워 바구니 OpenSCAD 모델(shower_basket.scad, BOSL2 벌집 
 
 ## 편집 규칙
 
-- 이 모델은 Claude 로만 수정한다. `.scad` 에는 설명 주석을 달지 않고, 근거/의도/주의사항은 이 스킬에 기록한다.
+- 이 모델은 AI 도구로만 수정한다. `.scad` 에는 설명 주석을 달지 않고, 근거/의도/주의사항은 이 문서에 기록한다.
 - `/* [탭 이름] */`, `/* [Hidden] */` 은 OpenSCAD Customizer 탭 문법이므로 유지한다.
 
 ## 테두리 곡률 (사용자 결정)
