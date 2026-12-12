@@ -19,31 +19,28 @@ function KEY(hand, row, col) = [hand, row, col];
 
 // 뽑을 키 목록 (한 줄에 하나)
 RENDER = [
-  KEY("L", "4", "0"),
   KEY("L", "0", "1"),
+  KEY("L", "0", "2"),
   KEY("L", "0", "3"),
+  KEY("L", "0", "4"),
+  KEY("L", "0", "5"),
+  KEY("L", "0", "6"),
+  KEY("R", "0", "0"),
+  KEY("R", "0", "1"),
+  KEY("R", "0", "2"),
+  KEY("R", "0", "3"),
   KEY("R", "0", "4"),
-  KEY("R", "0", "6"),
-  KEY("R", "0", "8"),
-  KEY("L", "1", "1"),
-  KEY("R", "2", "4"),
+  KEY("R", "0", "5"),
+  KEY("L", "5", "0"),
+  KEY("L", "5", "1"),
+  KEY("L", "5", "2"),
   KEY("L", "5", "4"),
-  KEY("R", "5", "0"),
-  KEY("R", "5", "1"),
-  KEY("L", "0", "0"),
-  KEY("R", "1", "6"),
-  KEY("L", "1", "0"),
-  KEY("R", "1", "4"),
   KEY("R", "5", "2"),
-  KEY("L", "6", "0"),
-  KEY("R", "6", "1"),
-  KEY("L", "3", "0"),
-  KEY("R", "1", "8"),
-  KEY("R", "4", "6"),
-  KEY("R", "5", "5"),
-  KEY("R", "5", "6"),
-  KEY("R", "5", "7"),
-  KEY("R", "2", "9"),
+  KEY("R", "5", "3"),
+  KEY("L", "7", "4"),
+  KEY("-1", "8", "-1"),
+  KEY("R", "9", "-1"),
+  KEY("R", "10", "-1"),
 ];
 
 // [프린트 베드] 가로 폭만 쓴다. 세로는 넘치면 그냥 줄이 늘어날 뿐이라 안 본다
@@ -183,11 +180,10 @@ EM_PER_SIZE = 100 / 72;   // text() 의 size 1 에 해당하는 em. 글자 폭 �
 LEGEND_BOLD = 0.05;
 
 // 각인 글자 크기(mm). 글자가 길어도 크기를 줄이지 않는다 - 대신 약어를 쓴다
-SIZE_WORD             = 3.2;
+SIZE_WORD             = 3.2;   // 한/영·한자 음절도 이 크기다. 획이 영문 소문자와 비슷하다 (AGENTS.md 13)
 SIZE_LATIN            = 3.2;
 SIZE_HANGUL           = 3.7;   // 낱자. 이 글꼴은 낱자를 작게 그려, 획이 영문과 같아지는 크기로 둔다
 SIZE_SYMBOL           = 3.0;   // 숫자열처럼 위/아래 두 벌
-SIZE_ICON             = 3.2;   // fn (모서리)
 SIZE_ARROW            = 1.8;   // ▲◀▼▶ 는 이 글꼴에서 크게 그려져 있어 폭이 약 2.3mm 가 되는 크기로 둔다
 SIZE_SIDE             = 3.0;   // 측면(Fn2)
 
@@ -198,15 +194,13 @@ POS_TOP_RIGHT      = [ 0.73, -0.85];   // 한글. 위와 같은 이유
 POS_BOTTOM_LEFT    = [-0.90,  0.85];   // 알파벳
 POS_TOP            = [ 0.00, -0.85];   // 시프트 심볼
 POS_BOTTOM         = [ 0.00,  0.85];   // 기본 심볼, F키 번호
-POS_ICON_TOP_LEFT  = [-1.05, -0.88];
-POS_ICON_TOP_RIGHT = [ 1.05, -0.88];
 
 // 플러시(가장자리) 정렬 - oem 상판 폭 기준. 글자 잉크 끝을 MARGIN 에 맞춘다
-MARGIN     = 1.3;     // 상판 가장자리 여백 (mm)
-TOP_HEIGHT = 14.05;   // oem 상판 세로 (mm)
+MARGIN = 1.3;   // 상판 가장자리 여백 (mm)
 
 // 영문 소문자 a~z 의 [글자 폭, 왼쪽 여백, 오른쪽 여백] (em). 글꼴 파일에서 읽은 값이다.
-// 플러시 단어는 소문자와 띄어쓰기만 쓴다. 글꼴을 바꾸면 이 표와 LATIN_SPACE 를 다시 뽑아야 한다 (AGENTS.md 13)
+// 플러시 단어는 소문자·띄어쓰기와 HANGUL_KEY_METRICS 의 글자만 쓴다.
+// 글꼴을 바꾸면 이 두 표와 LATIN_SPACE 를 다시 뽑아야 한다 (AGENTS.md 13)
 LATIN_METRICS = [
   [0.606, 0.047, 0.065], [0.658, 0.072, 0.043], [0.537, 0.040, 0.026],   // a b c
   [0.658, 0.043, 0.071], [0.596, 0.040, 0.042], [0.398, 0.026, -0.035],  // d e f
@@ -219,7 +213,14 @@ LATIN_METRICS = [
   [0.604, 0.014, 0.013], [0.532, 0.044, 0.027]                           // y z
 ];
 LATIN_SPACE = 0.229;   // 띄어쓰기 폭(em). 글꼴 파일에서 읽은 값이다
-function latin_metric(c) = c == " " ? [LATIN_SPACE, 0, 0] : LATIN_METRICS[ord(c) - ord("a")];
+// 윈도우 판 한/영·한자 키의 글자. 형식은 LATIN_METRICS 와 같다
+HANGUL_KEY_METRICS = [["한", [0.920, 0.034, 0.024]], ["영", [0.920, 0.045, 0.089]],
+                      ["자", [0.920, 0.012, 0.016]], ["/",  [0.385, 0.015, 0.034]]];
+
+function glyph_metric(c) =
+  let (hangul = [for (g = HANGUL_KEY_METRICS) if (g[0] == c) g[1]])
+  c == " "        ? [LATIN_SPACE, 0, 0] :
+  len(hangul) > 0 ? hangul[0] : LATIN_METRICS[ord(c) - ord("a")];
 
 function top_width(width) = 18.05 + 19.05 * (width - 1) - 5.8;   // oem 상판 폭 (mm)
 
@@ -227,9 +228,9 @@ function top_width(width) = 18.05 + 19.05 * (width - 1) - 5.8;   // oem 상판 �
 // LEGEND_BOLD 로 불어난 만큼 다시 되민다
 function flush_x(width, text, size, to_right) =
   let (em      = size * EM_PER_SIZE,
-       advance = em * sum([for (c = text) latin_metric(c)[0]]),
-       bearing = em * (to_right ? latin_metric(text[len(text) - 1])[2]
-                                : latin_metric(text[0])[1]),
+       advance = em * sum([for (c = text) glyph_metric(c)[0]]),
+       bearing = em * (to_right ? glyph_metric(text[len(text) - 1])[2]
+                                : glyph_metric(text[0])[1]),
        offset  = top_width(width) / 2 - MARGIN - advance / 2 + bearing - LEGEND_BOLD)
   (to_right ? 1 : -1) * 3.5 * offset / top_width(width);
 
@@ -240,7 +241,7 @@ function resolve_position(align, width, text, size) =
 
 // 각인 한 벌 = [글자, 위치("wl"|"wr"|[x,y]), 크기]
 function WORD(text, align = POS_CENTER, size = SIZE_WORD) = [[text, align, size]];
-function ICON(text, align = POS_CENTER, size = SIZE_ICON) = [[text, align, size]];
+function ICON(text, align, size) = [[text, align, size]];
 // 작게 그려지는 기호는 키운다. 잉크의 긴 변이 2.4mm 가 되는 배율(최대 1.5)이고, 1.1 미만은 뺀다 (AGENTS.md 13)
 SYMBOL_SCALE = [["'", 1.45], ["\"", 1.25], [",", 1.3], [".", 1.5], ["-", 1.5],
                 ["^", 1.15], ["*", 1.3], ["=", 1.1], ["<", 1.1], [">", 1.1]];
@@ -372,121 +373,10 @@ module thumb_taper_cut(width, side, profile) {
 //   [중요] 선폭/간격은 전부 0.4mm 이상.
 //   BOSL2 도형 표기와 나머지 규칙은 AGENTS.md 14
 
-// -- f24 지구본 -------------------------------------------------
-//   선폭 0.7 에서 칸 사이 살을 0.4 이상 남기려고 가운데 자오선은 뺀다 (AGENTS.md 14)
-GLOBE_RADIUS         = 2.4;
-GLOBE_THICKNESS      = 0.7;            // 테·적도·자오선 띠 공통 선폭
-GLOBE_MERIDIAN_INNER = [0.30, 1.70];   // 곡선 자오선 띠의 안쪽 타원 반지름 [가로, 세로]
-GLOBE_MERIDIAN_OUTER = [1.00, 2.60];   // 바깥 타원. 세로는 테를 넘겨 테와 붙인다
-
-module globe2d() {
-  $fn = 64;
-  ring(r = GLOBE_RADIUS, ring_width = -GLOBE_THICKNESS);   // 외곽 원
-  intersection() {
-    circle(GLOBE_RADIUS - GLOBE_THICKNESS / 2);
-    union() {
-      rect([2 * GLOBE_RADIUS, GLOBE_THICKNESS]);           // 적도
-      difference() {                                       // 곡선 자오선(양쪽)
-        scale(GLOBE_MERIDIAN_OUTER) circle(1);
-        scale(GLOBE_MERIDIAN_INNER) circle(1);
-      }
-    }
-  }
-}
-
-// f24 키 좌하단 모서리. 맥북 fn/Globe 키와 같은 자리.
-// 지구본이 커져 POS_ICON_TOP_RIGHT [1.05, -0.88] 을 뒤집은 자리보다 조금 안쪽이다. 여백 끝까지 0.04 / 0.03 남는다
-// (도형 좌표계는 각인 좌표계와 y 부호가 반대다)
-GLOBE_POSITION = [-top_width(1.25) / 3.5 * 0.98, -TOP_HEIGHT / 3.5 * 0.82];
-
 // -- 마우스 커서 윤곽 ---------------------------------------------
 //   마우스 키 클릭 아이콘(click2d)이 쓴다. 끝점 = 원점, 아래로 뻗는다
 MENU_CURSOR = [[0,0], [0,-1.05], [0.26,-0.80], [0.46,-1.22],
                [0.74,-1.08], [0.54,-0.68], [0.82,-0.62]];
-
-// -- 맥 F키 특수기능 아이콘 12종 --------------------------------
-//   전부 원점 기준으로 가운데를 맞춰 그렸다. 크기는 3~4mm 대.
-ICON_THICKNESS = 0.45;   // 이 그룹의 기본 선폭
-
-module sun2d(radius, ray_length) {    // f1/f2 밝기. 링 + 8방향 광선
-  $fn = 40;
-  ring(r = radius, ring_width = -ICON_THICKNESS);
-  for (angle = [0 : 45 : 359])
-    rotate(angle) right(radius + 0.5 + ray_length / 2)
-      rect([ray_length, ICON_THICKNESS]);
-}
-
-module mission_control2d() {          // f3 미션 컨트롤. 창 3개
-  $fn = 24;
-  right(1.35) rect([1.1, 2.8], rounding = 0.3);
-  for (dy = [0.83, -0.83]) move([-0.95, dy]) rect([1.9, 1.15], rounding = 0.3);
-}
-
-module search2d() {                   // f4 스팟라이트. 돋보기
-  $fn = 40;
-  move([-0.17, 0.17]) {
-    ring(r = 1.0, ring_width = -ICON_THICKNESS);
-    rotate(-45) right(1.15) rect([1.0, ICON_THICKNESS]);
-  }
-}
-
-module microphone2d() {               // f5 받아쓰기. 마이크
-  $fn = 40;
-  back(0.75) rect([0.85, 2.0], rounding = 0.425);                   // 몸통
-  ring(r = 1.35, ring_width = -ICON_THICKNESS, angle = [180, 360]); // 아래 아치(반원)
-  fwd(1.45) rect([ICON_THICKNESS, 0.6]);                            // 받침 기둥
-}
-
-module moon2d() {                     // f6 방해금지. 초승달
-  $fn = 48;
-  move([0.3, 0.05])
-    difference() { circle(1.65); move([0.80, 0.45]) circle(1.45); }
-}
-
-module triangle2d() { polygon([[0, 0.95], [0, -0.95], [1.25, 0]]); }   // 오른쪽 삼각형
-
-module fast_forward2d() { for (dx = [-1.475, 0.225]) right(dx) triangle2d(); }  // f9
-module rewind2d()       { xflip() fast_forward2d(); }                          // f7
-
-module play_pause2d() {               // f8 재생/일시정지
-  left(1.575) triangle2d();
-  for (dx = [0.375, 1.325]) right(dx) rect([0.5, 1.9]);
-}
-
-module speaker2d() {
-  polygon([[-0.90,-0.42], [-0.28,-0.42], [0.42,-1.25],
-           [ 0.42, 1.25], [-0.28, 0.42], [-0.90, 0.42]]);
-}
-
-module volume2d(arc_count) {          // f10/f11/f12 음량. 아치 arc_count 개
-  $fn = 48;
-  x_max = (arc_count == 0) ? 0.42 : 0.55 + 0.95 + (arc_count - 1) * 0.85;
-  left((-0.90 + x_max) / 2) {
-    speaker2d();
-    for (arc = count(arc_count))      // 아치 사이 살 0.4
-      right(0.55) ring(r = 0.95 + arc * 0.85,
-                       ring_width = -ICON_THICKNESS, angle = [-38, 38]);
-  }
-}
-
-module function_key2d(name) {
-  if      (name == "f1")  sun2d(0.70, 0.45);   // 밝기 낮춤
-  else if (name == "f2")  sun2d(0.70, 0.80);   // 밝기 높임
-  else if (name == "f3")  mission_control2d();
-  else if (name == "f4")  search2d();
-  else if (name == "f5")  microphone2d();
-  else if (name == "f6")  moon2d();
-  else if (name == "f7")  rewind2d();
-  else if (name == "f8")  play_pause2d();
-  else if (name == "f9")  fast_forward2d();
-  else if (name == "f10") volume2d(0);         // 음소거
-  else if (name == "f11") volume2d(1);         // 음량 낮춤
-  else if (name == "f12") volume2d(3);         // 음량 높임
-}
-
-// F키 아이콘은 번호 각인(POS_BOTTOM)의 반대편인 상판 위쪽에 놓는다.
-// 굵히면서 커진 가장 큰 f2(5.3mm)가 여백 안에 들도록 0.85 보다 안쪽에 둔다
-FUNCTION_KEY_POSITION = [0, TOP_HEIGHT / 3.5 * 0.75];
 
 // -- 마우스 키 (Fn2 레이어 왼손, 앞면) ---------------------------
 //   전부 같은 마우스 + 기호 두 개. 기호는 이동 = 화살표, 클릭 = 포인터 + 클릭선 (AGENTS.md 14)
@@ -562,57 +452,12 @@ module mouse_key2d(name) {
   else if (name == "mouse_down")  mouse_pair2d() rotate(270) arrow2d();
 }
 
-// -- 수정키·스페이스·메뉴 아이콘 -----------------------------
-//   글꼴에 ⌃⌥ 와 컨텍스트 메뉴 기호가 없고 ⌘ ␣ 는 선이 0.2mm 대로 가늘어 직접 그린다 (AGENTS.md 14).
+// -- 스페이스·메뉴 아이콘 --------------------------------------
+//   글꼴에 컨텍스트 메뉴 기호가 없고 ␣ 는 선이 0.26mm 로 가늘어 직접 그린다 (AGENTS.md 14).
 //   KEYCAP 에는 ICON_SHAPE(이름, 위치) 로 준다. 위치는 각인과 같은 좌표다
-KEY_ICON_THICKNESS = 0.7;   // 옆 소문자 단어(ctrl / opt / cmd, 굵힌 뒤 획 0.68)와 같은 굵기
+KEY_ICON_THICKNESS = 0.7;   // 소문자 단어 각인(굵힌 뒤 획 0.68)과 같은 굵기
 
 function ICON_SHAPE(kind, align = POS_CENTER) = [kind, align];
-
-CONTROL_SIZE = [2.80, 2.10];   // 잉크 가로 x 세로. 가로는 ⌥ 와 같게 둔다
-
-module control2d() {             // ⌃. 팔 끝은 수평으로 자른다
-  w = CONTROL_SIZE[0] / 2;
-  h = CONTROL_SIZE[1] / 2;
-  slope   = atan2(2 * h, w);
-  inner_x = w - KEY_ICON_THICKNESS / sin(slope);
-  inner_y = h - KEY_ICON_THICKNESS / cos(slope);
-  polygon([[-w, -h], [0, h], [w, -h], [inner_x, -h], [0, inner_y], [-inner_x, -h]]);
-}
-
-OPTION_SIZE    = [2.80, 2.70];
-OPTION_TOP_BAR = 1.00;   // 위쪽 가로획 둘의 길이. 사선과 오른쪽 위 가로획 사이가 0.4 떨어지는 값
-OPTION_ANGLE   = 65;     // 사선 기울기(도)
-
-module option2d() {              // ⌥
-  t = KEY_ICON_THICKNESS;
-  w = OPTION_SIZE[0] / 2;
-  h = OPTION_SIZE[1] / 2;
-  top    = -w + OPTION_TOP_BAR;    // 사선 오른쪽 위 끝
-  run    = 2 * h / tan(OPTION_ANGLE);
-  across = t / sin(OPTION_ANGLE);  // 사선의 가로 두께
-  bottom = top + run - across;     // 사선 왼쪽 아래 끝 = 아래 가로획의 시작
-  move([-w, h - t]) square([OPTION_TOP_BAR, t]);
-  move([w - OPTION_TOP_BAR, h - t]) square([OPTION_TOP_BAR, t]);
-  move([bottom, -h]) square([w - bottom, t]);
-  polygon([[top - across, h], [top, h], [top + run, -h], [bottom, -h]]);
-}
-
-COMMAND_SIZE = 4.0;   // 잉크 한 변. 고리 구멍과 가운데 칸이 0.4 가 되는 크기 = 6 x (0.4 + 선폭) / 2 + 선폭
-
-module command2d() {             // ⌘. 가운데 사각형 네 모서리에 고리
-  t = KEY_ICON_THICKNESS;
-  loop = (COMMAND_SIZE - t) / 6;   // 고리 중심선 반지름 = 가운데 사각형 반 변
-  for (sx = [-1, 1], sy = [-1, 1]) {
-    inward = atan2(-sy, -sx);      // 고리에서 이 방향 90도는 사각형 쪽이라 비운다
-    move([2 * sx * loop, 2 * sy * loop])
-      ring(r = loop + t / 2, ring_width = -t, angle = [inward + 45, inward + 315], $fn = 40);
-  }
-  for (s = [-1, 1]) {
-    back(s * loop)  rect([4 * loop, t]);
-    right(s * loop) rect([t, 4 * loop]);
-  }
-}
 
 SPACE_SIZE = [2.89, 1.94];
 
@@ -638,11 +483,8 @@ module menu2d() {                // 애플 컨텍스트 메뉴 키. 둥근 상�
 }
 
 module key_icon2d(kind) {
-  if      (kind == "control")   control2d();
-  else if (kind == "option")    option2d();
-  else if (kind == "command")   command2d();
-  else if (kind == "space")     space2d();
-  else if (kind == "menu")      menu2d();
+  if      (kind == "space") space2d();
+  else if (kind == "menu")  menu2d();
 }
 
 // -- '-' 키 (_ / -) --------------------------------------------
@@ -663,10 +505,9 @@ function legend_point(align) =
   [top_total_key_width() / 3.5 * align[0], -top_total_key_height() / 3.5 * align[1]];
 
 // -- 굵히기 ----------------------------------------------------
-//   선폭 0.45 / 0.5 로 설계한 아이콘을 키워서(scale) 살을 넓힌 뒤 윤곽을 불려(offset) 선폭 0.7 로 맞춘다.
+//   선폭 0.5 로 설계한 마우스 키 아이콘을 키워서(scale) 살을 넓힌 뒤 윤곽을 불려(offset) 선폭 0.7 로 맞춘다.
 //   [배율 s, 불림 d] 에서 선폭 w 는 w·s + 2d, 살 g 는 g·s - 2d 가 된다. 살 0.4 가 그대로 남는 값이다 (AGENTS.md 14)
-FKEY_ICON_GROW = [1.30, 0.060];   // F키 아이콘 12종: 선폭 0.45 → 0.71
-LINE_ICON_GROW = [1.23, 0.045];   // 마우스 키: 선폭 0.5 → 0.71
+LINE_ICON_GROW = [1.23, 0.045];   // 선폭 0.5 → 0.71
 
 module grown(grow) { offset(delta = grow[1]) scale(grow[0]) children(); }
 
@@ -706,11 +547,9 @@ module caps_lock_hole() {
 
 module shape_cut(shape, profile) {
   if      (is_list(shape))   shape_at(legend_point(shape[1]), profile) key_icon2d(shape[0]);
-  else if (shape == "globe") shape_at(GLOBE_POSITION, profile) globe2d();
   else if (shape == "minus") shape_at([0, 0], profile) minus_key2d();
   else if (shape == "caps_lock_hole") caps_lock_hole();
   else if (starts_with(shape, "mouse_")) front_shape_at(profile) grown(LINE_ICON_GROW) mouse_key2d(shape);
-  else                       shape_at(FUNCTION_KEY_POSITION, profile) grown(FKEY_ICON_GROW) function_key2d(shape);
 }
 
 // ---------------------------------------------------------------
@@ -880,10 +719,11 @@ function function_profile(name) = is_low_key(name) ? -1 : undef;
 function function_inner_slop(name) = is_low_key(name) ? FUNCTION_ROW_LOW_INNER_SLOP : undef;
 
 // sides = 앞에서부터 키마다 측면(Fn2) 각인. 모자라면 나머지 키는 측면 없음
+// 맥 특수기능 아이콘은 넣지 않는다. 윈도우에서도 쓴다 (AGENTS.md 13)
 function function_row(names, sides = []) =
   [for (i = idx(names))
      KEYCAP(1, WORD(names[i], POS_BOTTOM), i < len(sides) ? sides[i] : [],
-            shape = names[i], profile = function_profile(names[i]),
+            profile = function_profile(names[i]),
             inner_slop = function_inner_slop(names[i]))];
 
 function function_row_left() =
@@ -897,7 +737,7 @@ function function_row_right() =
                  inner_slop = function_inner_slop("eject")),
           GAP(1),
           KEYCAP(1, WORD("f13", POS_BOTTOM), profile = function_profile("f13"),
-                 inner_slop = function_inner_slop("f13"))]);   // f13 은 특수기능이 없어 아이콘 없이 번호만
+                 inner_slop = function_inner_slop("f13"))]);
 
 // -- 왼쪽 ------------------------------------------------------
 LEFT_ROW_1 = [0, function_row_left()];
@@ -941,14 +781,12 @@ LEFT_ROW_5 = [3, [ KEYCAP(2.25, WORD("shift", "wl"), stems = LEFT_SHIFT_STEMS,
 function THUMB_SPACE(reverse_tilt) =
   KEYCAP(1.5, shape = ICON_SHAPE("space"), reverse_tilt = reverse_tilt);
 function THUMB_CMD(reverse_tilt) =
-  KEYCAP(1.5, WORD("cmd", "wl"),   // command 는 이 칸에 안 들어간다 (AGENTS.md 13)
-         shape = ICON_SHAPE("command", POS_ICON_TOP_RIGHT), reverse_tilt = reverse_tilt);
+  KEYCAP(1.5, WORD("cmd", "wl"), reverse_tilt = reverse_tilt);   // command 는 이 칸에 안 들어간다 (AGENTS.md 13)
 
-LEFT_ROW_6 = [4, [ KEYCAP(1.25, ICON("fn", POS_ICON_TOP_RIGHT), shape = "globe"),
-                   KEYCAP(1.25, WORD("ctrl", "wl"),
-                          shape = ICON_SHAPE("control", POS_ICON_TOP_RIGHT)),
-                   KEYCAP(1.25, WORD("opt", "wl"),
-                          shape = ICON_SHAPE("option", POS_ICON_TOP_RIGHT)),
+// 맥 판. 맥 아이콘(⌃ ⌥ ⌘ 지구본)은 넣지 않는다. 윈도우 판은 대체 캡 행 "8" (AGENTS.md 13)
+LEFT_ROW_6 = [4, [ KEYCAP(1.25, WORD("fn", "wl")),
+                   KEYCAP(1.25, WORD("ctrl", "wl")),
+                   KEYCAP(1.25, WORD("opt", "wl")),
                    GAP(1.5),
                    THUMB_CMD(true) ]];
 
@@ -1008,10 +846,8 @@ RIGHT_ROW_5 = [3, [ KEYCAP(1, ALPHA("N", "ㅜ")),
 
 RIGHT_ROW_6 = [4, [ THUMB_SPACE(true),
                     THUMB_SPACE(true),
-                    KEYCAP(1.25, WORD("cmd", "wr"),
-                           shape = ICON_SHAPE("command", POS_ICON_TOP_LEFT)),
-                    KEYCAP(1.25, WORD("opt", "wr"),
-                           shape = ICON_SHAPE("option", POS_ICON_TOP_LEFT)),
+                    KEYCAP(1.25, WORD("cmd", "wr")),
+                    KEYCAP(1.25, WORD("opt", "wr")),
                     GAP(1.25),
                     KEYCAP(1, ICON("◀", POS_CENTER, SIZE_ARROW),
                            inner_slop = ARROW_INNER_SLOP),
@@ -1028,15 +864,39 @@ RIGHT_ROW_7 = [4, [ KEYCAP(1, shape = ICON_SHAPE("space"), profile = -1, choc2 =
                            stems = THUMB_2U_STEMS_RIGHT, profile = -1, choc2 = true,
                            taper = 1) ]];
 
-// 대체 캡 행 - 엄지로 누르는 키 3개의 원래 기울기 판(아랫줄 그대로 앞이 높다).
-//   열 번호를 6행과 맞추려고 대체가 없는 자리는 GAP 으로 채운다. 행 번호를 직접 적어야 뽑힌다 (AGENTS.md 5)
+// 대체 캡 행 - 같은 자리의 다른 판. 행 번호를 직접 적어야 뽑힌다 (AGENTS.md 5)
+//   열 번호를 대신하는 본 행과 맞추려고 대체가 없는 자리는 GAP 으로 채운다
+
+// 행 "7" (6행 자리): 엄지로 누르는 키 3개의 원래 기울기 판(아랫줄 그대로 앞이 높다)
 LEFT_ROW_ALT  = [4, [ GAP(1.25), GAP(1.25), GAP(1.25), GAP(1.5), THUMB_CMD(false) ]];
 RIGHT_ROW_ALT = [4, [ THUMB_SPACE(false), THUMB_SPACE(false) ]];
 
+// 행 "8" (6행 자리): 윈도우 판. fn / ctrl / 스페이스 / 화살표는 맥 판을 같이 쓴다 (AGENTS.md 13)
+LEFT_ROW_6_WIN  = [4, [ GAP(1.25), GAP(1.25),
+                        KEYCAP(1.25, WORD("os", "wl")),
+                        GAP(1.5),
+                        KEYCAP(1.5, WORD("alt", "wl"), reverse_tilt = true) ]];
+RIGHT_ROW_6_WIN = [4, [ GAP(1.5), GAP(1.5),
+                        KEYCAP(1.25, WORD("한/영", "wr")),
+                        KEYCAP(1.25, WORD("한자", "wr")) ]];
+
+// 행 "9" (윗줄 자리): 윈도우 판. 저프로파일 여부와 십자 여유는 같은 자리 키(eject / f13)를 따른다
+RIGHT_ROW_1_WIN = [0, [ GAP(), GAP(), GAP(), GAP(), GAP(), GAP(),
+                        KEYCAP(1.5, WORD("prtscn"), profile = function_profile("eject"),
+                               inner_slop = function_inner_slop("eject")),
+                        GAP(1),
+                        KEYCAP(1, WORD("scrlk", POS_BOTTOM), profile = function_profile("f13"),
+                               inner_slop = function_inner_slop("f13")) ]];
+
+// 행 "10" (숫자열 자리): 윈도우 판. 컨텍스트 메뉴 자리
+RIGHT_ROW_2_WIN = [0, [ GAP(), GAP(), GAP(), GAP(), GAP(), GAP(), GAP(1.5), GAP(1),
+                        KEYCAP(1, WORD("ins")) ]];
+
 LEFT_HALF  = [LEFT_ROW_1, LEFT_ROW_2, LEFT_ROW_3, LEFT_ROW_4, LEFT_ROW_5,
-              LEFT_ROW_6, LEFT_ROW_7, LEFT_ROW_ALT];
+              LEFT_ROW_6, LEFT_ROW_7, LEFT_ROW_ALT, LEFT_ROW_6_WIN];
 RIGHT_HALF = [RIGHT_ROW_1, RIGHT_ROW_2, RIGHT_ROW_3, RIGHT_ROW_4,
-              RIGHT_ROW_5, RIGHT_ROW_6, RIGHT_ROW_7, RIGHT_ROW_ALT];
+              RIGHT_ROW_5, RIGHT_ROW_6, RIGHT_ROW_7, RIGHT_ROW_ALT, RIGHT_ROW_6_WIN,
+              RIGHT_ROW_1_WIN, RIGHT_ROW_2_WIN];
 
 // ---------------------------------------------------------------
 // 배치 / 생성
